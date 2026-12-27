@@ -1,0 +1,28 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+/dist/
+/build/
+
+# Node (keep extension/dist/*.js tracked so Chrome "Load unpacked" works without a build step)
+node_modules/
+
+# Machine-local generated bridge & backups
+scripts/run_native_host.sh
+*.bak.*
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/

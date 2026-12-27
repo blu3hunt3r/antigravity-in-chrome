@@ -1,0 +1,30 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "antigravity-chrome",
+  "displayName": "Chrome Bridge",
+  "version": "0.1.0",
+  "description": "Security-first Chrome MV3 extension, local CDP Hub, and compact 27-tool MCP bridge for browser automation and debugging on Linux and macOS.",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Inspect the active Chrome tab and summarize what is on the page",
+    "Check browser console errors and failed network requests on the current tab",
+    "Extract the main table or links from the active page into structured JSON"
+  ],
+  "author": {
+    "name": "blu3hunt3r",
+    "url": "https://github.com/blu3hunt3r"
+  },
+  "homepage": "https://github.com/blu3hunt3r/antigravity-in-chrome",
+  "repository": "https://github.com/blu3hunt3r/antigravity-in-chrome",
+  "license": "MIT",
+  "keywords": [
+    "chrome",
+    "browser",
+    "cdp",
+    "mcp",
+    "automation",
+    "debugging",
+    "linux",
+    "macos"
+  ]
+}

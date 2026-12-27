@@ -1,0 +1,74 @@
+{
+  "manifest_version": 3,
+  "minimum_chrome_version": "120",
+  "name": "Antigravity in Chrome",
+  "version": "0.1.0",
+  "description": "Deep, security-first Chrome Side Panel and CDP controller for Google Antigravity.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Open Antigravity Side Panel",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    }
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "sidePanel",
+    "debugger",
+    "tabs",
+    "tabGroups",
+    "scripting",
+    "storage",
+    "alarms",
+    "notifications",
+    "nativeMessaging",
+    "contextMenus",
+    "favicon",
+    "downloads",
+    "webNavigation",
+    "offscreen"
+  ],
+  "optional_permissions": [
+    "bookmarks",
+    "history",
+    "sessions",
+    "topSites"
+  ],
+  "storage": {
+    "managed_schema": "managed_schema.json"
+  },
+  "sandbox": {
+    "pages": [
+      "sandbox/js_kernel.html"
+    ]
+  },
+  "commands": {
+    "toggle-side-panel": {
+      "suggested_key": { "default": "Ctrl+Shift+E", "mac": "Command+Shift+E" },
+      "description": "Toggle Antigravity Side Panel"
+    },
+    "stop-antigravity": {
+      "description": "Stop active Antigravity turn"
+    }
+  },
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; connect-src 'self' ws://127.0.0.1:*;",
+    "sandbox": "sandbox allow-scripts; script-src 'self' 'unsafe-eval'; connect-src 'none'; default-src 'none';"
+  }
+}

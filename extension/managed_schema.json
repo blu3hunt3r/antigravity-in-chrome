@@ -1,0 +1,48 @@
+{
+  "type": "object",
+  "properties": {
+    "blockedUrlPatterns": {
+      "title": "Blocked URL Patterns",
+      "description": "Enterprise-blocked domain or URL glob patterns (e.g. 'evil.com', '*.evil.com', 'https://*.corp.internal/admin/*'). Enforced immutably and cannot be overridden by user allowlists.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "allowedUrlPatterns": {
+      "title": "Allowed URL Patterns",
+      "description": "Optional enterprise URL or domain allowlist. When non-empty, only matching URLs are permitted (blockedUrlPatterns always take precedence).",
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "strictSiteCheckEnabled": {
+      "title": "Strict Site Check Enabled",
+      "description": "Require strict enterprise site validation checks before executing browser actions.",
+      "type": "boolean"
+    },
+    "disableEvaluateJs": {
+      "title": "Disable JavaScript Evaluation",
+      "description": "Immutably disable browser_evaluate_js regardless of local user settings.",
+      "type": "boolean"
+    },
+    "disableWebMcp": {
+      "title": "Disable WebMCP Tools",
+      "description": "Immutably disable WebMCP tool discovery and execution.",
+      "type": "boolean"
+    },
+    "disableCodeMode": {
+      "title": "Disable Code Mode",
+      "description": "Immutably disable sandboxed Code Mode execution.",
+      "type": "boolean"
+    },
+    "idleGroupCleanupMinutes": {
+      "title": "Idle Tab Group Cleanup Minutes",
+      "description": "Minutes of inactivity before abandoned Antigravity tab groups are automatically ungrouped (without closing user tabs). Set to 0 to disable.",
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 1440
+    }
+  }
+}

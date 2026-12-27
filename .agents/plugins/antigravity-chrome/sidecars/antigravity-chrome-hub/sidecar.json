@@ -1,0 +1,13 @@
+{
+  "display_name": "Antigravity in Chrome Local Hub",
+  "description": "Secured loopback WebSocket and 0600 Unix IPC broker for the Antigravity Chrome extension.",
+  "command": "sh",
+  "args": [
+    "launch_hub.sh",
+    "--if-not-running"
+  ],
+  "env": {
+    "PYTHONUNBUFFERED": "1"
+  },
+  "restart_policy": "never"
+}

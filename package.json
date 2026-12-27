@@ -1,0 +1,19 @@
+{
+  "name": "antigravity-in-chrome",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gen:contracts": ".venv/bin/python scripts/generate_contracts.py",
+    "check:contracts": ".venv/bin/python scripts/generate_contracts.py --check",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/build_extension.mjs",
+    "test:js": ".venv/bin/pytest -q tests/test_js_suite.py",
+    "test:invariants": "node --test tests/test_architecture_invariants.mjs tests/test_module4_invariants.mjs tests/test_module5_invariants.mjs tests/test_module7_invariants.mjs tests/test_module8_invariants.mjs",
+    "test:live:isolation": "REQUIRE_LIVE_CHROME=1 .venv/bin/pytest -q -m live_chrome tests/test_live_background_and_isolation.py",
+    "test:live:macos-focus": "RUN_HEADFUL_MACOS_FOCUS=1 REQUIRE_LIVE_CHROME=1 .venv/bin/pytest -q -m live_chrome tests/test_live_macos_focus_headful.py"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  }
+}

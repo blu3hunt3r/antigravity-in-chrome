@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity</title>
+    <link rel="stylesheet" href="sidepanel.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 18 18" width="18" height="18" fill="none">
+              <defs>
+                <linearGradient id="agyBrandGrad" x1="2" y1="2" x2="16" y2="16" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="currentColor" stop-opacity="0.95" />
+                  <stop offset="100%" stop-color="currentColor" stop-opacity="0.45" />
+                </linearGradient>
+              </defs>
+              <path d="M15.35 6.7A6.75 6.75 0 1 1 11.3 2.65" stroke="url(#agyBrandGrad)" stroke-width="1.35" stroke-linecap="round" />
+              <path d="M9 4.1L12.5 9L9 13.9L5.5 9Z" fill="currentColor" fill-opacity="0.14" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round" />
+              <path d="M9 6.7L10.65 9L9 11.3L7.35 9Z" fill="currentColor" />
+              <circle cx="13.8" cy="4.2" r="1.15" fill="currentColor" />
+            </svg>
+          </span>
+          <h1>Antigravity</h1>
+          <span class="status-dot" id="statusDot" role="img" title="Disconnected" aria-label="Disconnected"></span>
+          <button type="button" id="recBadge" class="rec-badge hidden" title="Session recording controls" aria-label="Session recording active">REC</button>
+        </div>
+        <div class="topbar-actions">
+          <button id="stopBtn" type="button" class="btn-stop hidden" title="Emergency stop agent and detach debugger">
+            <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="9" height="9" rx="1.5" />
+            </svg>
+            Stop
+          </button>
+          <button id="newChatBtn" type="button" class="btn-new" title="Start a clean new chat" aria-label="New chat">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+              <path d="M8 3.2v9.6M3.2 8h9.6" />
+            </svg>
+            <span class="btn-new-label">New</span>
+          </button>
+          <button type="button" class="icon-btn nav-btn" data-tab="history" title="Past chats" aria-label="Past chats">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="8" r="5.6" />
+              <path d="M8 5v3.2l2.1 1.3" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="moreMenuBtn"
+            class="icon-btn more-btn"
+            popovertarget="moreMenu"
+            title="More: workflows, schedules, settings, diagnostics"
+            aria-label="More"
+          >
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
+              <circle cx="3.5" cy="8" r="1.3" />
+              <circle cx="8" cy="8" r="1.3" />
+              <circle cx="12.5" cy="8" r="1.3" />
+            </svg>
+          </button>
+          <div id="moreMenu" class="menu-pop" popover aria-label="More">
+            <button type="button" class="menu-item nav-btn" data-tab="workflows" title="Workflows & Schedules" popovertarget="moreMenu" popovertargetaction="hide">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8.8 1.8L3.6 9h4.2l-.6 5.2L12.4 7H8.2l.6-5.2z" />
+              </svg>
+              <span>Workflows &amp; Schedules</span>
+            </button>
+            <button type="button" class="menu-item nav-btn" data-tab="settings" title="Settings" popovertarget="moreMenu" popovertargetaction="hide">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2.5 4.5h6M11.5 4.5h2M2.5 11.5h2M7.5 11.5h6" />
+                <circle cx="10" cy="4.5" r="1.6" />
+                <circle cx="6" cy="11.5" r="1.6" />
+              </svg>
+              <span>Settings</span>
+            </button>
+            <button type="button" class="menu-item nav-btn" data-tab="audit" title="Diagnostics & Audit" popovertarget="moreMenu" popovertargetaction="hide">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 8.5h2.6l1.6-4 2.6 7.5 1.6-3.5H14" />
+              </svg>
+              <span>Diagnostics &amp; Audit</span>
+            </button>
+            <div class="menu-divider" role="separator"></div>
+            <button type="button" id="menuRecToggleBtn" class="menu-item" title="Start or stop session recording" popovertarget="moreMenu" popovertargetaction="hide">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="8" cy="8" r="5.5" />
+                <circle cx="8" cy="8" r="2.2" fill="currentColor" stroke="none" />
+              </svg>
+              <span id="menuRecToggleLabel">Record session</span>
+            </button>
+            <div class="menu-divider" role="separator"></div>
+            <button type="button" id="exportChatMdBtn" class="menu-item" title="Export active chat as Markdown" popovertarget="moreMenu" popovertargetaction="hide">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.5v7.5M5 7.2L8 10.2l3-3M2.8 11.8v1.2a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1v-1.2" />
+              </svg>
+              <span>Export chat (.md)</span>
+            </button>
+            <button type="button" id="exportChatJsonBtn" class="menu-item" title="Export active chat as JSON" popovertarget="moreMenu" popovertargetaction="hide">
+              <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5.5 3.2c-1 0-1.5.5-1.5 1.5v1.8c0 .8-.4 1.3-1 1.5.6.2 1 .7 1 1.5v1.8c0 1 .5 1.5 1.5 1.5M10.5 3.2c1 0 1.5.5 1.5 1.5v1.8c0 .8.4 1.3 1 1.5-.6.2-1 .7-1 1.5v1.8c0 1-.5 1.5-1.5 1.5" />
+              </svg>
+              <span>Export chat (.json)</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="banner-stack">
+        <div id="connBanner" class="conn-banner banner banner-warn hidden" role="alert">
+          <span id="connBannerText" class="banner-text">Local Hub disconnected</span>
+          <div class="banner-actions">
+            <button id="connAutoPairBtn" type="button" class="banner-action">Auto-Pair</button>
+            <button id="connBannerBtn" type="button" class="banner-action">Settings</button>
+          </div>
+        </div>
+
+        <div id="stopBanner" class="conn-banner banner banner-info banner-stopped hidden" role="status" aria-live="polite">
+          <span id="stopBannerText" class="banner-text">Stopped. Browser actions stay paused until you send a new prompt or click Resume.</span>
+          <button id="resumeBtn" type="button" class="banner-action">Resume</button>
+        </div>
+      </div>
+
+      <div id="approvalTray" class="approval-tray hidden" role="region" aria-label="Pending action approvals" aria-live="assertive">
+        <div id="approvalTrayBar" class="approval-tray-bar hidden">
+          <span id="approvalTrayCount" class="approval-tray-count">2 pending approvals</span>
+          <button type="button" id="denyAllApprovalsBtn" class="pill-btn btn-deny-all">Deny all</button>
+        </div>
+      </div>
+
+      <div id="recordingBar" class="recording-bar hidden" role="region" aria-label="Session recording">
+        <span id="sessionRecStatus" class="rec-status">Ready</span>
+        <div class="rec-bar-actions">
+          <select id="sessionRecFormatSelect" class="minimal-select rec-format-select" title="Export format" aria-label="Recording export format">
+            <option value="mp4">MP4 (Video)</option>
+            <option value="gif">GIF</option>
+            <option value="webm">WebM</option>
+          </select>
+          <button type="button" id="sessionRecToggleBtn" class="pill-btn rec-toggle-btn">Record</button>
+          <button type="button" id="sessionRecExportBtn" class="pill-btn hidden">Export</button>
+          <button type="button" id="sessionRecCopyPathBtn" class="pill-btn hidden" title="Copy saved recording path">Copy path</button>
+        </div>
+      </div>
+
+      <!-- CHAT VIEW -->
+      <section id="view-chat" class="view active">
+        <div id="tabDock" class="tab-dock" data-grouped="false">
+          <div class="context-bar">
+            <div class="context-site">
+              <span id="sessionGroupPill" class="session-group-pill">
+                <span id="sessionGroupDot" class="session-group-dot hidden" aria-hidden="true"></span>
+                <span id="sessionGroupName" class="session-group-name">Active tab</span>
+              </span>
+              <span id="activeTabLabel" class="tab-text">No active tab</span>
+            </div>
+            <div class="context-actions">
+              <button
+                type="button"
+                id="groupTabsBadge"
+                class="group-pill hidden"
+                aria-expanded="false"
+                aria-controls="groupTabsDrawer"
+                title="View or manage tabs in this session group"
+              ></button>
+              <button
+                type="button"
+                id="addTabBtn"
+                class="context-add-btn hidden"
+                title="Attach another open tab to this session"
+                aria-label="Add open tab to session"
+                aria-expanded="false"
+                aria-controls="groupTabsDrawer"
+              >+ Tab</button>
+            </div>
+          </div>
+
+          <div id="sessionTabRail" class="tab-rail hidden" role="list" aria-label="Session tabs"></div>
+
+          <div id="groupTabsDrawer" class="group-drawer hidden">
+            <div class="group-drawer-head">
+              <span id="groupDrawerTitle" class="group-drawer-title">Session tabs</span>
+              <div class="group-drawer-btns">
+                <button id="closeAiTabsBtn" type="button" class="pill-btn btn-close-ai hidden" title="Close tabs opened by Antigravity">Close AI tabs</button>
+                <button id="ungroupBtn" type="button" class="pill-btn" title="Ungroup tabs in this session">Ungroup</button>
+              </div>
+            </div>
+            <div id="groupTabsList" class="group-drawer-list"></div>
+            <div id="addTabPicker" class="add-tab-section hidden">
+              <div class="add-tab-label">Attach another open tab</div>
+              <div id="addTabList" class="add-tab-list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="planTray" class="plan-tray hidden" role="region" aria-label="Task plan"></div>
+
+        <div class="messages-shell">
+          <div id="messages" class="messages" role="log" aria-label="Chat messages">
+            <div id="emptyState" class="empty-state">
+              <div class="empty-offline">
+                <div class="empty-mark empty-mark-offline" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9 7.5V4M15 7.5V4M7 7.5h10v3.5a5 5 0 0 1-10 0V7.5zM12 16v4" />
+                    <path d="M4 4l16 16" />
+                  </svg>
+                </div>
+                <p class="empty-title">Not connected to the local Hub</p>
+                <p class="empty-sub">Start the Hub on this computer, then pair automatically or open Settings.</p>
+                <button type="button" id="copyStartHubBtn" class="cmd-copy-btn" title="Copy Hub startup command" aria-label="Copy ./start_hub.sh command">
+                  <code>./start_hub.sh</code>
+                  <span class="cmd-copy-tag">Copy</span>
+                </button>
+                <div class="offline-actions">
+                  <button type="button" id="offlineAutoPairBtn" class="btn-primary">Auto-Pair</button>
+                  <button type="button" id="offlineOpenSettingsBtn" class="btn-ghost">Open Settings</button>
+                </div>
+              </div>
+              <div class="empty-online">
+                <div class="empty-mark" aria-hidden="true">
+                  <svg viewBox="0 0 28 28" width="28" height="28" fill="none">
+                    <defs>
+                      <linearGradient id="agyEmptyGrad" x1="3" y1="3" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="currentColor" stop-opacity="0.95" />
+                        <stop offset="100%" stop-color="currentColor" stop-opacity="0.4" />
+                      </linearGradient>
+                    </defs>
+                    <path d="M23.8 10A10.6 10.6 0 1 1 18 4.2" stroke="url(#agyEmptyGrad)" stroke-width="1.5" stroke-linecap="round" />
+                    <ellipse cx="14" cy="14" rx="8.8" ry="4.4" transform="rotate(-32 14 14)" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.1" />
+                    <path d="M14 5.8L19.6 14L14 22.2L8.4 14Z" fill="currentColor" fill-opacity="0.1" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                    <path d="M14 10.2L16.6 14L14 17.8L11.4 14Z" fill="currentColor" />
+                    <circle cx="21.5" cy="6.5" r="1.75" fill="currentColor" />
+                  </svg>
+                </div>
+                <p id="emptyTitle" class="empty-title">What can I help with on this tab?</p>
+                <div id="starterGrid" class="starter-grid">
+                  <button type="button" class="starter-btn" data-prompt="/text">Summarize page</button>
+                  <button type="button" class="starter-btn" data-prompt="/inspect">Inspect controls</button>
+                  <button type="button" class="starter-btn" data-prompt="/debug">Check for errors</button>
+                  <button type="button" class="starter-btn" data-prompt="/forms">Review forms</button>
+                </div>
+              </div>
+              <div id="recentChatsPeek" class="recent-peek hidden">
+                <div class="recent-peek-label">Recent chats</div>
+                <div id="recentChatsList" class="recent-peek-list"></div>
+              </div>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            id="jumpBottomBtn"
+            class="jump-bottom hidden"
+            title="Jump to latest message"
+            aria-label="Jump to latest message"
+          >
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M8 3.2v9.2M4.3 8.8L8 12.5l3.7-3.7" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="srStatusLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+        <div id="transientNotice" class="transient-notice banner banner-info hidden" role="status" aria-live="polite"></div>
+
+        <div class="composer-dock">
+          <div id="slashMenu" class="slash-menu hidden" role="listbox" aria-label="Slash shortcuts"></div>
+          <div id="mentionMenu" class="slash-menu mention-menu hidden" role="listbox" aria-label="Context mentions"></div>
+
+          <form id="chatForm" class="composer-wrap">
+            <div id="contextChipsBar" class="context-chips-bar hidden" role="list" aria-label="Attached context"></div>
+            <div class="composer-box">
+              <div id="voiceBar" class="voice-bar hidden">
+                <div class="voice-eq" id="voiceEq" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+                <span id="voiceBarLabel" class="voice-bar-label">Listening 0:00</span>
+                <button type="button" id="voiceCancelBtn" class="pill-btn">Cancel</button>
+                <button type="button" id="voiceDoneBtn" class="pill-btn voice-done-btn">Done</button>
+              </div>
+              <div id="attachPreviewBar" class="attach-preview hidden">
+                <button type="button" id="attachPreviewBtn" class="attach-thumb-btn" title="Click to preview screenshot" aria-label="Preview attached screenshot">
+                  <img id="attachPreviewImg" class="attach-thumb" alt="Attached tab screenshot" />
+                </button>
+                <span id="attachPreviewLabel" class="attach-label">Tab screenshot</span>
+                <button type="button" id="clearAttachBtn" class="history-del" title="Remove screenshot" aria-label="Remove screenshot">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" />
+                  </svg>
+                </button>
+              </div>
+              <textarea
+                id="promptInput"
+                rows="1"
+                aria-label="Message Antigravity"
+                role="combobox"
+                aria-autocomplete="list"
+                aria-expanded="false"
+                aria-controls="slashMenu"
+                placeholder="Ask Antigravity, type / or @, or tap mic..."
+              ></textarea>
+              <div class="composer-footer">
+                <div class="composer-controls">
+                  <select id="modelSelect" class="minimal-select" title="Model" aria-label="Model"></select>
+                  <select id="modeSelect" class="minimal-select mode-pill-select" title="Permission mode" aria-label="Permission mode">
+                    <option value="strict">Ask first</option>
+                    <option value="balanced">Balanced</option>
+                    <option value="autonomous">Smart auto</option>
+                    <option value="unattended">Hands-free</option>
+                  </select>
+                </div>
+                <div class="composer-actions">
+                  <div class="attach-menu-wrap">
+                    <button
+                      type="button"
+                      id="attachMenuBtn"
+                      class="btn-mic attach-menu-btn"
+                      title="Attach page context or screenshot"
+                      aria-label="Attach page context or screenshot"
+                      aria-haspopup="menu"
+                      aria-expanded="false"
+                      aria-controls="attachMenu"
+                    >
+                      <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                        <path d="M8 3.2v9.6M3.2 8h9.6" />
+                      </svg>
+                    </button>
+                    <div id="attachMenu" class="attach-menu hidden" role="menu" aria-label="Attach page context">
+                      <button
+                        type="button"
+                        id="pickElementBtn"
+                        class="menu-item attach-menu-item"
+                        role="menuitem"
+                        title="Pick an element on this page"
+                        aria-label="Pick an element on this page"
+                      >
+                        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <circle cx="8" cy="8" r="4.2" />
+                          <path d="M8 1.8v2.2M8 12v2.2M1.8 8H4M12 8h2.2" />
+                          <circle cx="8" cy="8" r="1" fill="currentColor" stroke="none" />
+                        </svg>
+                        <span>Pick element</span>
+                      </button>
+                      <button
+                        type="button"
+                        id="pickRegionBtn"
+                        class="menu-item attach-menu-item"
+                        role="menuitem"
+                        title="Capture a region of this page"
+                        aria-label="Capture a region of this page"
+                      >
+                        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M4.5 1.8v9.7h9.7M1.8 4.5h9.7v9.7" />
+                        </svg>
+                        <span>Capture region</span>
+                      </button>
+                      <button
+                        type="button"
+                        id="snapTabBtn"
+                        class="menu-item attach-menu-item"
+                        role="menuitem"
+                        title="Attach screenshot of active tab"
+                        aria-label="Attach tab screenshot"
+                      >
+                        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M2.2 5.2a1.4 1.4 0 0 1 1.4-1.4h1.6l.9-1.3h3.8l.9 1.3h1.6a1.4 1.4 0 0 1 1.4 1.4v6.4a1.4 1.4 0 0 1-1.4 1.4H3.6a1.4 1.4 0 0 1-1.4-1.4V5.2z" />
+                          <circle cx="8" cy="8.3" r="2.2" />
+                        </svg>
+                        <span>Tab screenshot</span>
+                      </button>
+                    </div>
+                  </div>
+                  <button
+                    type="button"
+                    id="micBtn"
+                    class="btn-mic"
+                    title="Voice input (local Whisper dictation)"
+                    aria-label="Voice input"
+                    aria-pressed="false"
+                  >
+                    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="5.6" y="2" width="4.8" height="7.6" rx="2.4" />
+                      <path d="M3.4 7.8a4.6 4.6 0 0 0 9.2 0M8 12.4v2M5.8 14.4h4.4" />
+                    </svg>
+                  </button>
+                  <button type="button" id="cancelTurnBtn" class="btn-send btn-send-stop hidden" title="Stop response (Ctrl+.)" aria-label="Stop response">
+                    <svg viewBox="0 0 16 16" width="12" height="12" fill="currentColor" aria-hidden="true">
+                      <rect x="3" y="3" width="10" height="10" rx="2" />
+                    </svg>
+                  </button>
+                  <button type="submit" id="sendBtn" class="btn-send" title="Send (Enter)" aria-label="Send">
+                    <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M8 12.5V3.5M4.2 7.2L8 3.4l3.8 3.8" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="statusLine" class="status-line hidden">
+              <span id="statusText">Unpaired</span>
+              <span id="turnState">Idle</span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- HISTORY VIEW (PAST CHATS) -->
+      <section id="view-history" class="view subview">
+        <div class="subview-header">
+          <button type="button" class="icon-btn back-chat-btn" title="Back to chat" aria-label="Back to chat">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 3.5L5.5 8l4.5 4.5" />
+            </svg>
+          </button>
+          <h2>Past chats</h2>
+          <div class="btn-row">
+            <button id="historyNewChatBtn" type="button" class="icon-btn text-btn">+ New</button>
+          </div>
+        </div>
+        <div class="search-field">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5" />
+            <path d="M10.5 10.5L14 14" />
+          </svg>
+          <input
+            id="historySearchInput"
+            class="input"
+            type="search"
+            aria-label="Search past chats"
+            placeholder="Search past chats"
+            autocomplete="off"
+          />
+        </div>
+        <div id="historyList" class="history-list"><div class="hint loading-hint">Loading past chats...</div></div>
+      </section>
+
+      <!-- WORKFLOWS & SCHEDULES VIEW -->
+      <section id="view-workflows" class="view subview">
+        <div class="subview-header">
+          <button type="button" class="icon-btn back-chat-btn" title="Back to chat" aria-label="Back to chat">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 3.5L5.5 8l4.5 4.5" />
+            </svg>
+          </button>
+          <h2>Workflows &amp; schedules</h2>
+        </div>
+
+        <div class="subtabs" data-subtab-group="workflows" role="tablist" aria-label="Workflow sections">
+          <button type="button" class="subtab-btn active" role="tab" aria-selected="true" tabindex="0" data-subtab="playbooks">Playbooks</button>
+          <button type="button" class="subtab-btn" role="tab" aria-selected="false" tabindex="-1" data-subtab="schedules">Schedules</button>
+          <button type="button" class="subtab-btn" role="tab" aria-selected="false" tabindex="-1" data-subtab="watchers">Watchers</button>
+          <button type="button" class="subtab-btn" role="tab" aria-selected="false" tabindex="-1" data-subtab="video">Video</button>
+        </div>
+
+        <div class="card subtab-panel" data-subtab-panel="playbooks">
+          <div class="card-head-row">
+            <h3>Playbook Recorder (0-Token Replay)</h3>
+            <span class="badge-pill badge-fast">⚡ Fast</span>
+          </div>
+          <p class="hint">
+            Record clicks and inputs into a fast deterministic <code>/shortcut</code> playbook with automatic LLM self-healing. Passwords are always redacted.
+          </p>
+          <label class="field">
+            <span>Playbook shortcut name</span>
+            <input id="wfNameInput" class="input" type="text" placeholder="e.g. morning-triage" />
+          </label>
+          <div class="btn-row">
+            <button id="wfToggleBtn" type="button" class="btn-primary">Start Recording</button>
+            <button id="wfCancelBtn" type="button" class="btn-ghost hidden">Discard</button>
+          </div>
+          <p id="wfFeedback" class="feedback" role="status" aria-live="polite"></p>
+          <div id="wfStepsList" class="audit-list"></div>
+        </div>
+
+        <div class="card subtab-panel subtab-hidden" data-subtab-panel="video">
+          <div class="card-head-row">
+            <h3>Session Video Recorder (MP4 / GIF / WebM)</h3>
+            <span class="badge-pill">Video</span>
+          </div>
+          <p class="hint">
+            Capture annotated video replays of agent sessions locally as MP4, GIF, or WebM. Files stay strictly on this computer.
+          </p>
+          <div class="rec-card-row">
+            <select id="wfSessionRecFormatSelect" class="input rec-card-format" aria-label="Session recording format">
+              <option value="mp4">MP4 (Video)</option>
+              <option value="gif">GIF</option>
+              <option value="webm">WebM</option>
+            </select>
+            <button id="wfSessionRecToggleBtn" type="button" class="btn-primary">Start Recording</button>
+            <button id="wfSessionRecExportBtn" type="button" class="btn-ghost hidden">Export</button>
+          </div>
+          <p id="wfSessionRecStatus" class="feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="card subtab-panel subtab-hidden" data-subtab-panel="schedules">
+          <h3>Scheduled tasks</h3>
+          <p class="hint">
+            Run saved <code>/shortcuts</code> or prompts automatically via Chrome Alarms with desktop notifications.
+          </p>
+          <div id="schedList" class="audit-list"><div class="hint loading-hint">Loading schedules...</div></div>
+          <div class="card-divider" aria-hidden="true"></div>
+          <label class="field">
+            <span>Task name</span>
+            <input id="schedNameInput" class="input" type="text" placeholder="e.g. Daily PR check" />
+          </label>
+          <label class="field">
+            <span>Prompt or /shortcut</span>
+            <textarea id="schedPromptInput" class="input" rows="2" placeholder="/debug or Open GitHub notifications and summarize urgent items."></textarea>
+          </label>
+          <label class="field">
+            <span>Cadence</span>
+            <select id="schedCadenceSelect" class="input">
+              <option value="every_15m">Every 15 minutes</option>
+              <option value="hourly" selected>Hourly</option>
+              <option value="daily">Daily</option>
+              <option value="weekdays">Weekdays (Mon–Fri)</option>
+              <option value="weekly">Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="once">One-time</option>
+            </select>
+          </label>
+          <div id="schedWallClockRow" class="sched-extra-grid hidden">
+            <label id="schedTimeField" class="field hidden">
+              <span>Run at (local time)</span>
+              <input id="schedTimeInput" class="input" type="time" />
+            </label>
+            <label id="schedDowField" class="field hidden">
+              <span>Day of week</span>
+              <select id="schedDayOfWeekSelect" class="input">
+                <option value="1">Monday</option>
+                <option value="2">Tuesday</option>
+                <option value="3">Wednesday</option>
+                <option value="4">Thursday</option>
+                <option value="5">Friday</option>
+                <option value="6">Saturday</option>
+                <option value="0">Sunday</option>
+              </select>
+            </label>
+            <label id="schedDomField" class="field hidden">
+              <span>Day of month (1–28)</span>
+              <input id="schedDayOfMonthInput" class="input" type="number" min="1" max="28" value="1" />
+            </label>
+            <label id="schedRunAtField" class="field hidden">
+              <span>Date &amp; time</span>
+              <input id="schedRunAtInput" class="input" type="datetime-local" />
+            </label>
+          </div>
+          <label class="field">
+            <span>Start URL (optional)</span>
+            <input id="schedStartUrlInput" class="input" type="url" placeholder="https://github.com/notifications" />
+          </label>
+          <label class="checkbox-row">
+            <input id="schedIsolatedTabToggle" type="checkbox" />
+            <span>Run in an isolated background tab (won't interrupt current chat)</span>
+          </label>
+          <div class="btn-row">
+            <button id="addSchedBtn" type="button" class="btn-primary">Save Schedule</button>
+            <button id="cancelSchedEditBtn" type="button" class="btn-ghost hidden">Cancel</button>
+          </div>
+          <p id="schedFeedback" class="feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="card subtab-panel subtab-hidden" data-subtab-panel="watchers">
+          <div class="card-head-row">
+            <h3>Live Page Watchers (Event-Driven)</h3>
+            <span class="badge-pill badge-fast">Live</span>
+          </div>
+          <p class="hint">
+            React instantly to DOM, URL, or network events on matching tabs with zero background polling.
+          </p>
+          <div id="watchersList" class="audit-list"><div class="hint">No live page watchers saved yet.</div></div>
+          <div class="card-divider" aria-hidden="true"></div>
+          <label class="field">
+            <span>Watcher name</span>
+            <input id="watcherNameInput" class="input" type="text" placeholder="e.g. Deploy complete alert" />
+          </label>
+          <label class="field">
+            <span>URL pattern</span>
+            <input id="watcherUrlInput" class="input" type="text" placeholder="e.g. x.com or *.github.com/pulls" />
+          </label>
+          <label class="field">
+            <span>Trigger condition</span>
+            <select id="watcherKindSelect" class="input">
+              <option value="dom_appear">DOM Appears</option>
+              <option value="dom_text">DOM Text Matches</option>
+              <option value="dom_disappear">DOM Disappears</option>
+              <option value="url_change">URL Changes</option>
+              <option value="network_match">Network Match</option>
+            </select>
+          </label>
+          <label id="watcherSelectorField" class="field">
+            <span>CSS selector</span>
+            <input id="watcherSelectorInput" class="input" type="text" placeholder="e.g. .deploy-status, [data-testid='toast']" />
+          </label>
+          <label id="watcherTextField" class="field">
+            <span id="watcherTextLabel">Text match (optional)</span>
+            <input id="watcherTextInput" class="input" type="text" placeholder="e.g. Build succeeded or Out of stock" />
+          </label>
+          <div id="watcherNetRow" class="sched-extra-grid hidden">
+            <label id="watcherNetStatusField" class="field">
+              <span>HTTP status (optional)</span>
+              <input id="watcherNetStatus" class="input" type="number" min="100" max="599" placeholder="Status (e.g. 200)" />
+            </label>
+            <label id="watcherNetMethodField" class="field">
+              <span>HTTP method</span>
+              <select id="watcherNetMethod" class="input">
+                <option value="">Any</option>
+                <option value="GET">GET</option>
+                <option value="POST">POST</option>
+                <option value="PUT">PUT</option>
+                <option value="DELETE">DELETE</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span>Action when triggered</span>
+            <select id="watcherActionSelect" class="input">
+              <option value="notify">Desktop Notification</option>
+              <option value="run_prompt">Run Agent Prompt</option>
+            </select>
+          </label>
+          <label id="watcherPromptField" class="field hidden">
+            <span>Agent prompt (supports <code>{{matchText}}</code>, <code>{{url}}</code>, <code>{{title}}</code>)</span>
+            <textarea id="watcherPromptInput" class="input" rows="2" placeholder="Summarize what appeared on {{title}} ({{url}}): {{matchText}}"></textarea>
+          </label>
+          <div class="btn-row">
+            <button id="addWatcherBtn" type="button" class="btn-primary">Save Watcher</button>
+          </div>
+          <p id="watcherFeedback" class="feedback" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="view-settings" class="view subview">
+        <div class="subview-header">
+          <button type="button" class="icon-btn back-chat-btn" title="Back to chat" aria-label="Back to chat">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 3.5L5.5 8l4.5 4.5" />
+            </svg>
+          </button>
+          <h2>Settings</h2>
+          <div class="btn-row">
+            <button type="button" class="icon-btn text-btn nav-btn" data-tab="audit" title="Diagnostics & Audit">Diagnostics</button>
+          </div>
+        </div>
+
+        <div class="subtabs" data-subtab-group="settings" role="tablist" aria-label="Settings sections">
+          <button type="button" class="subtab-btn active" role="tab" aria-selected="true" tabindex="0" data-subtab="general">General</button>
+          <button type="button" class="subtab-btn" role="tab" aria-selected="false" tabindex="-1" data-subtab="sites">Sites</button>
+          <button type="button" class="subtab-btn" role="tab" aria-selected="false" tabindex="-1" data-subtab="memory">Memory</button>
+          <button type="button" class="subtab-btn" role="tab" aria-selected="false" tabindex="-1" data-subtab="advanced">Advanced</button>
+        </div>
+
+        <div id="enterprisePolicyBanner" class="card enterprise-banner hidden" role="status" aria-live="polite">
+          <div class="enterprise-banner-head">
+            <span class="enterprise-badge">Managed</span>
+            <h3 class="enterprise-banner-title">Enterprise policy active</h3>
+          </div>
+          <p id="enterprisePolicySummary" class="hint enterprise-banner-summary"></p>
+          <ul id="enterprisePolicyList" class="enterprise-policy-list"></ul>
+        </div>
+
+        <div class="card subtab-panel" data-subtab-panel="general">
+          <h3>How Antigravity acts</h3>
+          <p class="hint">Saved automatically across Chrome restarts.</p>
+          <div class="mode-cards" id="modeCards" role="radiogroup" aria-label="Permission mode">
+            <button type="button" class="mode-card" data-mode="strict" role="radio" aria-checked="false" tabindex="0">
+              <span class="mode-card-title">Ask first</span>
+              <span class="mode-card-desc">Asks your approval before every click, form fill, or navigation.</span>
+            </button>
+            <button type="button" class="mode-card" data-mode="balanced" role="radio" aria-checked="false" tabindex="-1">
+              <span class="mode-card-title">Balanced</span>
+              <span class="mode-card-desc">Allows safe clicks and typing, asks before form submits, tab closes, or risky buttons.</span>
+            </button>
+            <button type="button" class="mode-card" data-mode="autonomous" role="radio" aria-checked="false" tabindex="-1">
+              <span class="mode-card-title">Smart auto</span>
+              <span class="mode-card-desc">Acts smoothly on normal sites, pauses on banking, email, or risky buttons.</span>
+            </button>
+            <button type="button" class="mode-card" data-mode="unattended" role="radio" aria-checked="false" tabindex="-1">
+              <span class="mode-card-title">Hands-free</span>
+              <span class="mode-card-desc">Runs without asking while keeping hard password and secret blocks active.</span>
+            </button>
+          </div>
+          <select id="settingsModeSelect" class="input hidden" aria-hidden="true">
+            <option value="strict">Ask before acting (Strict)</option>
+            <option value="balanced">Balanced</option>
+            <option value="autonomous">Smart auto</option>
+            <option value="unattended">Hands-free</option>
+          </select>
+          <label class="field">
+            <span>Terminal sessions</span>
+            <select id="terminalModeSelect" class="input" aria-describedby="terminalModeHint">
+              <option value="inherit">Same as side panel</option>
+              <option value="strict">Ask first</option>
+              <option value="balanced">Balanced</option>
+              <option value="autonomous">Smart auto</option>
+              <option value="unattended">Hands-free</option>
+            </select>
+          </label>
+          <p id="terminalModeHint" class="hint">For agy or other MCP clients started outside this panel.</p>
+        </div>
+
+        <div class="card subtab-panel" data-subtab-panel="general">
+          <h3>Appearance &amp; browser visuals</h3>
+          <div class="theme-row">
+            <span class="theme-label">Theme</span>
+            <div class="segmented" id="themeSegmented" role="radiogroup" aria-label="Color theme">
+              <button type="button" class="seg-btn active" data-theme-choice="dark" role="radio" aria-checked="true" tabindex="0">Dark</button>
+              <button type="button" class="seg-btn" data-theme-choice="light" role="radio" aria-checked="false" tabindex="-1">Light</button>
+              <button type="button" class="seg-btn" data-theme-choice="system" role="radio" aria-checked="false" tabindex="-1">Auto</button>
+            </div>
+          </div>
+          <label class="checkbox-row">
+            <input id="overlayToggle" type="checkbox" checked />
+            <span>Show cursor, border, and Stop pill in active tabs</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="autoGroupToggle" type="checkbox" checked />
+            <span>Color-group tabs per chat session</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="autoCloseTabsToggle" type="checkbox" checked />
+            <span>Auto-close temporary tabs opened by Antigravity when done</span>
+          </label>
+          <label class="checkbox-row">
+            <input id="humanMotionToggle" type="checkbox" checked />
+            <span>Smooth human-paced browsing (recommended for X &amp; modern SPAs)</span>
+          </label>
+        </div>
+
+        <div class="card subtab-panel" data-subtab-panel="general" id="optionalPermissionsCard">
+          <div class="card-head-row">
+            <h3>Optional Browser Access</h3>
+            <span class="badge-pill">On demand</span>
+          </div>
+          <p class="hint">Grant extra Chrome permissions only when needed. Revoke anytime.</p>
+          <div id="optionalPermissionsList" class="optional-perms-list"></div>
+          <p id="optionalPermissionsFeedback" class="feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="card subtab-panel subtab-hidden" data-subtab-panel="sites">
+          <h3>Site instructions (per-domain memory)</h3>
+          <p class="hint">
+            Persistent rules injected whenever Antigravity works on matching domains (e.g. <code>x.com</code>, <code>*.github.com</code>).
+          </p>
+          <div id="siteInstrList" class="audit-list"><div class="hint">No per-site instructions saved yet.</div></div>
+          <div class="card-divider" aria-hidden="true"></div>
+          <label class="field">
+            <span>Domain pattern</span>
+            <input id="siteInstrPatternInput" class="input" type="text" placeholder="e.g. x.com or *.github.com" />
+          </label>
+          <label class="field">
+            <span>Instructions</span>
+            <textarea id="siteInstrTextInput" class="input" rows="2" placeholder="Read-only; never click Post or Reply."></textarea>
+          </label>
+          <div class="btn-row">
+            <button id="addSiteInstrBtn" type="button" class="btn-primary">Save Rule</button>
+            <button id="cancelSiteInstrEditBtn" type="button" class="btn-ghost hidden">Cancel</button>
+          </div>
+          <p id="siteInstrFeedback" class="feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="card subtab-panel subtab-hidden" data-subtab-panel="memory">
+          <div class="card-head-row">
+            <h3>Cross-Session Browsing Memory (Privacy-Scoped)</h3>
+            <span class="badge-pill">Local</span>
+          </div>
+          <label class="checkbox-row">
+            <input id="semanticMemoryToggle" type="checkbox" checked />
+            <span>Learn non-sensitive browsing preferences automatically; sensitive/denied sites are always excluded</span>
+          </label>
+          <div id="memoriesList" class="audit-list"><div class="hint">No browsing memories saved yet.</div></div>
+          <div class="card-divider" aria-hidden="true"></div>
+          <label class="field">
+            <span>Scope (<code>global</code> or domain)</span>
+            <input id="memoryScopeInput" class="input" type="text" placeholder="e.g. global, x.com, or *.github.com" />
+          </label>
+          <label class="field">
+            <span>Remembered preference or note</span>
+            <textarea id="memorySummaryInput" class="input" rows="2" placeholder="e.g. Always summarize pull requests in a concise 3-bullet table."></textarea>
+          </label>
+          <div class="btn-row">
+            <button id="addMemoryBtn" type="button" class="btn-primary">Save Memory</button>
+            <button id="clearMemoriesBtn" type="button" class="btn-ghost">Clear All</button>
+          </div>
+          <p id="memoryFeedback" class="feedback" role="status" aria-live="polite"></p>
+        </div>
+
+        <details class="card adv-card subtab-panel subtab-hidden" id="advancedSettings" data-subtab-panel="advanced" open>
+          <summary class="adv-summary">
+            <span>Advanced &amp; security</span>
+            <span class="adv-chevron" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 6l4 4 4-4" />
+              </svg>
+            </span>
+          </summary>
+
+          <div class="adv-body">
+            <div class="adv-section">
+              <h4>Local Hub connection</h4>
+              <p class="hint">Loopback 127.0.0.1 with pinned extension ID and HMAC-SHA256.</p>
+              <label class="field">
+                <span>Hub WebSocket URL</span>
+                <input id="hubUrlInput" class="input" type="text" value="ws://127.0.0.1:18765/ws/extension" />
+              </label>
+              <label class="field">
+                <span>Pairing token</span>
+                <input id="hubTokenInput" class="input" type="password" placeholder="Optional if Native Auto-Pair is installed" />
+              </label>
+              <div class="btn-row">
+                <button id="saveConnBtn" type="button" class="btn-primary">Save &amp; Connect</button>
+                <button id="autoPairBtn" type="button" class="btn-ghost">Native Auto-Pair</button>
+              </div>
+              <p id="pairFeedback" class="feedback" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="adv-section">
+              <h4>Developer controls</h4>
+              <div class="btn-row">
+                <button id="attachBtn" type="button" class="btn-ghost">Attach</button>
+                <button id="clearSessionGrantsBtn" type="button" class="btn-ghost">Clear Site Grants</button>
+              </div>
+              <div id="sessionGrantsRow" class="session-grants-row hidden"></div>
+              <p id="devFeedback" class="feedback" role="status" aria-live="polite"></p>
+              <label class="checkbox-row">
+                <input id="evalJsToggle" type="checkbox" />
+                <span>Allow <code>browser_evaluate_js</code></span>
+              </label>
+            </div>
+
+            <div class="adv-section">
+              <h4>Domain guardrails</h4>
+              <label class="field">
+                <span>Hard-denied domains (never touched in any mode)</span>
+                <textarea id="deniedDomainsInput" class="input" rows="3"></textarea>
+              </label>
+              <label class="field">
+                <span>Sensitive domains (asks unless set to Hands-free)</span>
+                <textarea id="sensitiveDomainsInput" class="input" rows="3"></textarea>
+              </label>
+              <label class="field">
+                <span>Strict domain allowlist (optional)</span>
+                <textarea id="allowedDomainsInput" class="input" rows="2"></textarea>
+              </label>
+              <label class="field">
+                <span>Local network allowlist (one <code>host:port</code> per line)</span>
+                <textarea id="localNetworkAllowlistInput" class="input" rows="2" placeholder="localhost:3000&#10;127.0.0.1:8080"></textarea>
+              </label>
+              <div class="btn-row">
+                <button id="savePolicyBtn" type="button" class="btn-primary">Save Rules</button>
+              </div>
+              <p id="policyFeedback" class="feedback" role="status" aria-live="polite"></p>
+            </div>
+
+            <div class="adv-section">
+              <h4>Saved playbooks &amp; slash shortcuts</h4>
+              <div id="shortcutsList" class="shortcuts-list"></div>
+              <label class="field">
+                <span>Name (without /)</span>
+                <input id="shortcutNameInput" class="input" type="text" placeholder="e.g. qa-checkout" />
+              </label>
+              <label class="field">
+                <span>Prompt template</span>
+                <textarea id="shortcutPromptInput" class="input" rows="2" placeholder="Read page, verify form validation, and report errors."></textarea>
+              </label>
+              <div class="btn-row">
+                <button id="addShortcutBtn" type="button" class="btn-ghost">Save Shortcut</button>
+                <button id="cancelShortcutEditBtn" type="button" class="btn-ghost hidden">Cancel</button>
+              </div>
+              <p id="shortcutFeedback" class="feedback" role="status" aria-live="polite"></p>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- AUDIT & DIAGNOSTICS VIEW -->
+      <section id="view-audit" class="view subview">
+        <div class="subview-header">
+          <button type="button" class="icon-btn back-chat-btn" title="Back to chat" aria-label="Back to chat">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 3.5L5.5 8l4.5 4.5" />
+            </svg>
+          </button>
+          <h2>Diagnostics &amp; audit</h2>
+          <div class="btn-row">
+            <button id="copyDiagBtn" type="button" class="icon-btn text-btn" title="Copy redacted diagnostic report">Copy</button>
+            <button id="refreshAuditBtn" type="button" class="icon-btn text-btn">Refresh</button>
+          </div>
+        </div>
+
+        <div id="diagSummary" class="diag-summary"></div>
+
+        <div class="card">
+          <h3>Errors &amp; policy blocks</h3>
+          <div id="diagIssuesList" class="audit-list"><div class="hint loading-hint">Loading...</div></div>
+        </div>
+
+        <div class="card">
+          <h3>Recent sessions</h3>
+          <div id="diagTurnsList" class="audit-list"><div class="hint loading-hint">Loading...</div></div>
+        </div>
+
+        <div class="card">
+          <h3>Tool audit trail</h3>
+          <div id="auditList" class="audit-list"><div class="hint loading-hint">Loading...</div></div>
+        </div>
+      </section>
+
+      <div id="dropOverlay" class="drop-overlay hidden" aria-hidden="true">
+        <div class="drop-overlay-card">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 16V4M7 9l5-5 5 5" />
+            <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" />
+          </svg>
+          <span>Drop images or files to attach</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Screenshot Lightbox Modal -->
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Screenshot preview">
+      <div class="lightbox-card">
+        <div class="lightbox-bar">
+          <span id="lightboxCaption" class="lightbox-caption">Screenshot</span>
+          <div class="lightbox-bar-actions">
+            <button type="button" id="lightboxDownloadBtn" class="icon-btn lightbox-dl-btn" title="Download screenshot" aria-label="Download screenshot">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2.5v7.5M5 7.2L8 10.2l3-3M2.8 11.8v1.2a1 1 0 0 0 1 1h8.4a1 1 0 0 0 1-1v-1.2" />
+              </svg>
+            </button>
+            <button type="button" id="lightboxCloseBtn" class="icon-btn" title="Close (Esc)" aria-label="Close">
+              <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+                <path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <img id="lightboxImg" class="lightbox-img" alt="Full screenshot preview" />
+      </div>
+    </div>
+
+    <!-- Template Variables Modal -->
+    <div id="templateVarModal" class="lightbox hidden" role="dialog" aria-modal="true" aria-labelledby="templateVarTitle">
+      <form id="templateVarForm" class="lightbox-card template-modal-card">
+        <div class="lightbox-bar">
+          <span id="templateVarTitle" class="lightbox-caption">Fill template variables</span>
+          <button type="button" id="templateVarCloseBtn" class="icon-btn" title="Close (Esc)" aria-label="Close">
+            <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+              <path d="M4.2 4.2l7.6 7.6M11.8 4.2l-7.6 7.6" />
+            </svg>
+          </button>
+        </div>
+        <div id="templateVarFields" class="template-modal-fields"></div>
+        <div class="template-modal-actions">
+          <button type="button" id="templateVarCancelBtn" class="btn-ghost">Cancel</button>
+          <button type="submit" id="templateVarSubmitBtn" class="btn-primary">Run</button>
+        </div>
+      </form>
+    </div>
+
+    <script type="module" src="sidepanel.js"></script>
+  </body>
+</html>
