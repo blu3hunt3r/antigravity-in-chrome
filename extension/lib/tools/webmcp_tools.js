@@ -911,7 +911,6 @@ export const WEBMCP_TOOLS = [
           swTimer = setTimeout(() => {
             reject(new Error(`WebMCP ${action} script timed out in Service Worker after ${swTimeoutMs}ms`));
           }, swTimeoutMs);
-          swTimer?.unref?.();
         });
         injected = await Promise.race([execPromise, timeoutPromise]);
       } catch (err) {

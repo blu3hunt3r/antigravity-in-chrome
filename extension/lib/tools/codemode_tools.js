@@ -309,7 +309,6 @@ async function runViaOffscreenHost({ runId, code, timeoutMs }) {
         teardownOffscreenDocumentBestEffort();
         reject(new Error(`Zero-network sandbox kernel timed out after ${timeoutMs}ms`));
       }, outerLimit);
-      timer?.unref?.();
     });
     const res = await Promise.race([reqPromise, timeoutPromise]);
     if (!res || typeof res !== "object") {

@@ -46,7 +46,6 @@ export function withTimeout(promise, ms, label = "operation") {
     timer = setTimeout(() => {
       reject(new Error(`Timed out waiting for ${label} (${ms}ms)`));
     }, ms);
-    timer?.unref?.();
   });
   return Promise.race([Promise.resolve(promise), timeoutPromise]).finally(() => {
     if (timer != null) clearTimeout(timer);

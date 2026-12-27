@@ -278,7 +278,6 @@ export function runBoundedCleanup(promise, ms = 3000) {
   let timer = null;
   const timeout = new Promise((resolve) => {
     timer = setTimeout(resolve, ms);
-    timer?.unref?.();
   });
   return Promise.race([Promise.resolve(promise).catch(() => {}), timeout]).finally(() => {
     if (timer != null) clearTimeout(timer);

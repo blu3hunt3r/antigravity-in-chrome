@@ -241,7 +241,6 @@ function sendTabMessageWithTimeout(tabId, message, frameId, timeoutMs = DEFAULT_
     timer = setTimeout(() => {
       reject(new Error(`Content runtime RPC "${message?.op || "unknown"}" timed out after ${limit}ms`));
     }, limit);
-    timer?.unref?.();
   });
   return Promise.race([callPromise, timeoutPromise]).finally(() => {
     if (timer != null) clearTimeout(timer);
@@ -288,7 +287,6 @@ async function injectContentRuntimeFile(
       timer = setTimeout(() => {
         reject(new Error(`Content runtime inject timed out after ${limit}ms`));
       }, limit);
-      timer?.unref?.();
     });
     await Promise.race([execPromise, timeoutPromise]);
     if (Array.isArray(frameIds) && frameIds.length > 0) {
